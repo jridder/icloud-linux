@@ -4,3 +4,5 @@ samples/
 __pycache__/*.bak
 __pycache__/
 .venv/
+build/
+dist/

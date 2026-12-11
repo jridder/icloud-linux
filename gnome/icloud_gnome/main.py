@@ -34,6 +34,7 @@ class Application(Adw.Application):
         if icons.is_dir():
             Gtk.IconTheme.get_for_display(Gdk.Display.get_default()).add_search_path(str(icons))
         Gtk.Window.set_default_icon_name(APP_ID)
+        backend.enable_panel_extension_once()
 
     def do_activate(self):
         window = self.props.active_window or Window(self)

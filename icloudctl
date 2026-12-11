@@ -43,6 +43,14 @@ ensure_dirs() {
 }
 
 ensure_venv() {
+  # Installed from a .deb or .rpm: the package brought the venv, read-only.
+  if [[ -f "$REPO_DIR/.packaged" ]]; then
+    if [[ ! -x "$REPO_DIR/.venv/bin/python" ]]; then
+      echo "The iCloud Drive package is missing its Python environment; reinstall it." >&2
+      exit 1
+    fi
+    return
+  fi
   if [[ ! -x "$REPO_DIR/.venv/bin/python" ]]; then
     echo "Creating virtualenv..."
     python3 -m venv "$REPO_DIR/.venv"

@@ -56,6 +56,28 @@ This project is for people who want:
 
 If you want a quick setup and do not care about the internal details, use `./icloudctl quickstart`.
 
+## Install the Package (easiest)
+
+Download the file for your system from the
+[Releases page](https://github.com/jridder/icloud-linux/releases) and
+open it. It installs the iCloud Drive app, the background service and the
+GNOME panel icon, along with everything they need.
+
+- **Ubuntu / Debian:** `iCloudDrive-<version>.deb`. Double-click it to
+  install with App Center, or run `sudo apt install ./iCloudDrive-<version>.deb`.
+- **Fedora:** `iCloudDrive-<version>.rpm`. Open it with Software, or run
+  `sudo dnf install ./iCloudDrive-<version>.rpm`.
+
+Then open **iCloud Drive** from the app grid and sign in. The panel icon
+appears after you next log in. The packages need Python 3.14 (Ubuntu 26.04
+or later, Fedora 43 or later); the panel icon needs GNOME 50 or 51.
+
+To build the packages yourself: `packaging/build-packages.sh` (writes
+`dist/`). Before removing the package, sign out in the app, so your
+login doesn't keep trying to start the service.
+
+The sections below set it up from source instead.
+
 ## Requirements
 
 You need:

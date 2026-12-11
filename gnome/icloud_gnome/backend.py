@@ -439,3 +439,33 @@ class AuthSession(GObject.Object):
         self.emit("event", message)
         if not self.finished:
             self._read_next()
+
+
+EXTENSION_UUID = "icloud-linux@jridder.local"
+
+
+def enable_panel_extension_once():
+    """Switch the panel icon on the first time the app runs.
+
+    gnome/install.sh does this for a per-user install; a .deb or .rpm puts
+    the extension in /usr/share, where each user still has to enable it.
+    Done once only, so turning it off in Extensions sticks.
+    """
+    marker = STATE_DIR / "panel-extension-enabled"
+    if marker.exists():
+        return
+    source = Gio.SettingsSchemaSource.get_default()
+    if source is None or source.lookup("org.gnome.shell", True) is None:
+        return  # not GNOME
+    try:
+        settings = Gio.Settings.new("org.gnome.shell")
+        enabled = list(settings.get_strv("enabled-extensions"))
+        if EXTENSION_UUID not in enabled:
+            settings.set_strv("enabled-extensions", enabled + [EXTENSION_UUID])
+        disabled = list(settings.get_strv("disabled-extensions"))
+        if EXTENSION_UUID in disabled:
+            settings.set_strv("disabled-extensions", [u for u in disabled if u != EXTENSION_UUID])
+        STATE_DIR.mkdir(parents=True, exist_ok=True)
+        marker.touch()
+    except GLib.Error:
+        pass
